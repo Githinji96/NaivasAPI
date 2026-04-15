@@ -1,0 +1,258 @@
+{
+  "info": {
+    "_postman_id": "9ef617ae-2db7-4792-9b7f-e0946918e994",
+    "name": "NaivasAPITest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16265627"
+  },
+  "item": [
+    {
+      "name": "RegistrationRoute",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "John Doe",
+              "type": "text",
+              "uuid": "36e844e8-64f3-4372-bc0f-9ca30986b3c8"
+            },
+            {
+              "key": "email",
+              "value": "johndoe@mail.com",
+              "type": "text",
+              "uuid": "78b60afd-f268-43a7-8287-e0884ad7d54f"
+            },
+            {
+              "key": "password_confirmation",
+              "value": "john123",
+              "type": "text",
+              "uuid": "e512125b-120b-4847-9213-031e09c21a44"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://qa-abcd.naivas.online/api/register",
+          "protocol": "https",
+          "host": [
+            "qa-abcd",
+            "naivas",
+            "online"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "LoginRoute",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Your test name\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.value).to.eql(100);\r",
+              "});\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "johndoe@mail.com",
+              "type": "text",
+              "uuid": "fba0a1f4-f9a0-4452-a08a-5b4f5a5e9fe1"
+            },
+            {
+              "key": "password",
+              "value": "john123",
+              "type": "text",
+              "uuid": "55da654e-61d1-48ab-8e72-f92e70a18e1e"
+            },
+            {
+              "key": "device_name",
+              "value": "iphone Pro Max Ultra",
+              "type": "text",
+              "uuid": "cf2c6af7-be65-4219-8ce9-4757c2a9a65a"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://qa-abcd.naivas.online/api/login",
+          "protocol": "https",
+          "host": [
+            "qa-abcd",
+            "naivas",
+            "online"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UserRoute",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "// ── Parse Response Body ───────────────────────────────────────────────────────\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "// ── 4. Response Structure — all fields exist ──────────────────────────────────\r",
+              "pm.test(\"Response has all required fields\", function () {\r",
+              "    pm.expect(response).to.have.property(\"id\");\r",
+              "    pm.expect(response).to.have.property(\"name\");\r",
+              "    pm.expect(response).to.have.property(\"email\");\r",
+              "    pm.expect(response).to.have.property(\"email_verified_at\");\r",
+              "    pm.expect(response).to.have.property(\"created_at\");\r",
+              "    pm.expect(response).to.have.property(\"updated_at\");\r",
+              "});\r",
+              "\r",
+              "// ── 5. Data Types ─────────────────────────────────────────────────────────────\r",
+              "pm.test(\"Field data types are correct\", function () {\r",
+              "    pm.expect(response.id).to.be.a(\"number\");\r",
+              "    pm.expect(response.name).to.be.a(\"string\");\r",
+              "    pm.expect(response.email).to.be.a(\"string\");\r",
+              "    pm.expect(response.created_at).to.be.a(\"string\");\r",
+              "    pm.expect(response.updated_at).to.be.a(\"string\");\r",
+              "});\r",
+              "\r",
+              "// ── 6. Field Values ───────────────────────────────────────────────────────────\r",
+              "pm.test(\"Response values match expected data\", function () {\r",
+              "    pm.expect(response.id).to.eql(379);\r",
+              "    pm.expect(response.name).to.eql(\"John Doe\");\r",
+              "    pm.expect(response.email).to.eql(\"johndoe@mail.com\");\r",
+              "    pm.expect(response.email_verified_at).to.be.null;\r",
+              "});\r",
+              "\r",
+              "// ── 7. ID is a positive integer ───────────────────────────────────────────────\r",
+              "pm.test(\"ID is a positive integer\", function () {\r",
+              "    pm.expect(response.id).to.be.a(\"number\");\r",
+              "    pm.expect(response.id).to.be.above(0);\r",
+              "    pm.expect(Number.isInteger(response.id)).to.be.true;\r",
+              "});\r",
+              "\r",
+              "// ── 8. Email format validation ────────────────────────────────────────────────\r",
+              "pm.test(\"Email is in valid format\", function () {\r",
+              "    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\r",
+              "    pm.expect(emailRegex.test(response.email)).to.be.true;\r",
+              "});\r",
+              "\r",
+              "// ── 9. email_verified_at is null (unverified account) ────────────────────────\r",
+              "pm.test(\"Email is not yet verified\", function () {\r",
+              "    pm.expect(response.email_verified_at).to.be.null;\r",
+              "});\r",
+              "\r",
+              "// ── 10. Timestamp format validation ──────────────────────────────────────────\r",
+              "pm.test(\"created_at and updated_at are valid ISO 8601 timestamps\", function () {\r",
+              "    const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d+Z$/;\r",
+              "    pm.expect(isoRegex.test(response.created_at)).to.be.true;\r",
+              "    pm.expect(isoRegex.test(response.updated_at)).to.be.true;\r",
+              "});\r",
+              "\r",
+              "// ── 11. created_at and updated_at are equal (new record) ─────────────────────\r",
+              "pm.test(\"created_at and updated_at are equal for new record\", function () {\r",
+              "    pm.expect(response.created_at).to.eql(response.updated_at);\r",
+              "});\r",
+              "\r",
+              "// ── 12. Timestamps are not in the future ─────────────────────────────────────\r",
+              "pm.test(\"Timestamps are not in the future\", function () {\r",
+              "    const createdAt = new Date(response.created_at).getTime();\r",
+              "    const updatedAt = new Date(response.updated_at).getTime();\r",
+              "    const now = Date.now();\r",
+              "    pm.expect(createdAt).to.be.at.most(now);\r",
+              "    pm.expect(updatedAt).to.be.at.most(now);\r",
+              "});\r",
+              "\r",
+              "// ── 13. Response body is not empty ────────────────────────────────────────────\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.expect(response).to.not.be.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "4|gAUhQDDCMwdgGib3nPUCXMWmB0uqaocaxGqSwADr960f7e73",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qa-abcd.naivas.online/api/user",
+          "protocol": "https",
+          "host": [
+            "qa-abcd",
+            "naivas",
+            "online"
+          ],
+          "path": [
+            "api",
+            "user"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
